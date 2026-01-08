@@ -7,13 +7,13 @@ export enum Stato {
 
 export class Mezzo {
     private _id: number;
-    type: string;
+    private _type: string;
     private _utente?: Utente;
     private _stato: Stato;
 
     constructor(id: number, type: string) {
         this._id = id;
-        this.type = type;
+        this._type = type;
         this._stato = Stato.DISPONIBILE; // inizialmente disponibile
     }
 

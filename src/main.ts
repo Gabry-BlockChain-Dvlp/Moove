@@ -6,7 +6,7 @@ const città = new Città('Roma', 'Italia');
 
 const mezzo1 = new Mezzo(1, 'bicicletta');
 const mezzo2 = new Mezzo(2, 'monopattino');
-const mezzo3 = new Mezzo(3, 'scooter'); 
+const mezzo3 = new Mezzo(3, 'scooter');
 
 
 città.aggiungiMezzo(mezzo1);
