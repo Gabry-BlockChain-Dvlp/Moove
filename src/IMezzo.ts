@@ -1,7 +1,7 @@
-import { Utente } from "./IUtente";
+import type { Utente } from "./IUtente";
 
 export enum Stato {
-    DISPONIBILE = "disponibile",    
+    DISPONIBILE = "disponibile",
     IN_USO = "in uso"
 }
 
@@ -14,7 +14,19 @@ export class Mezzo {
     constructor(id: number, type: string) {
         this._id = id;
         this._type = type;
-        this._stato = Stato.DISPONIBILE; // inizialmente disponibile
+        this._stato = Stato.DISPONIBILE;
+    }
+
+    public get id(): number {
+        return this._id;
+    }
+
+    public get type(): string {
+        return this._type;
+    }
+
+    public get utente(): Utente | undefined {
+        return this._utente;
     }
 
     public get stato(): Stato {
@@ -23,6 +35,6 @@ export class Mezzo {
 
     public assegnaUtente(utente: Utente): void {
         this._utente = utente;
-        this._stato = Stato.IN_USO; // "in uso"
+        this._stato = Stato.IN_USO;
     }
 }

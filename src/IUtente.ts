@@ -13,14 +13,25 @@ export class Utente {
         this._cognome = cognome;
     }
 
+    public get id(): number {
+        return this._id;
+    }
+
+    public get nomeCompleto(): string {
+        return `${this._nome} ${this._cognome}`;
+    }
+
+    public get mezzo(): Mezzo | undefined {
+        return this._mezzo;
+    }
+
     public prenotaMezzo(mezzo: Mezzo, metodoPagamento?: string): void {
-        // Verifica che il mezzo sia disponibile
         if (mezzo.stato === Stato.DISPONIBILE) {
             this._mezzo = mezzo;
             this._metodoPagamento = metodoPagamento;
             mezzo.assegnaUtente(this);
         } else {
-            throw new Error("Il mezzo non è disponibile");
+            throw new Error("Il mezzo non e disponibile");
         }
     }
 }
